@@ -19,6 +19,10 @@ public class AIChatProviderConfig {
     ChatClient huggingFaceChatClient(HuggingfaceChatModel huggingfaceChatModel) {
         return ChatClient.builder(huggingfaceChatModel).build();
     }
+    @Bean("openaiChatClient")
+    ChatClient openaiChatClient(AnthropicChatModel anthropicChatModel) {
+        return ChatClient.builder(anthropicChatModel).build();
+    }
 
     @Bean("ollamaChatClient")
     ChatClient ollamaChatClient(OllamaChatModel ollamaChatModel) {
