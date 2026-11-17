@@ -27,7 +27,8 @@ public class DockerModelRunner {
         ChatOptions chatOptions = ChatOptions.builder()
                 .model("ai/qwen3-vl")  // uses local docker desktop llm model
                 .maxTokens(500)
-                .temperature(0.7)    // friendly and not too strict while giving response to prompts
+                .temperature(0.7) // friendly and not too strict while giving response to prompts
+                .topP(0.1)
                 .build();
         return chatClient.prompt()
                 .system(DEFAULT_SYSTEM_PROMPT)
