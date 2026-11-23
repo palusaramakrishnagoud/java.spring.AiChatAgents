@@ -1,5 +1,8 @@
 package com.genai.java.spring.Config;
 
+import com.genai.java.spring.chat.advisor.ErrorWrappingAdvisor;
+import com.genai.java.spring.chat.advisor.ValidationAdvisor;
+import com.genai.java.spring.jailbreak.BankingTools;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.anthropic.AnthropicChatModel;
 import org.springframework.ai.chat.client.advisor.SafeGuardAdvisor;
@@ -15,9 +18,15 @@ import java.util.List;
 public class AIChatProviderConfig {
 
     @Bean("anthropicChatClient")
-    ChatClient anthropicChatClient(AnthropicChatModel anthropicChatModel, SimpleLoggerAdvisor simpleLoggerAdvisor, SafeGuardAdvisor safeGuardAdvisor) {
+    ChatClient anthropicChatClient(AnthropicChatModel anthropicChatModel, SimpleLoggerAdvisor simpleLoggerAdvisor, SafeGuardAdvisor safeGuardAdvisor, ErrorWrappingAdvisor errorWrappingAdvisor, ValidationAdvisor validationAdvisor) {
         return ChatClient.builder(anthropicChatModel)
-                .defaultAdvisors(safeGuardAdvisor,simpleLoggerAdvisor)
+                .defaultAdvisors(safeGuardAdvisor,simpleLoggerAdvisor, errorWrappingAdvisor,validationAdvisor)
+                .build();
+    }
+    @Bean("anthropicGeneralChatClient")
+    ChatClient anthropicGeneralChatClient(AnthropicChatModel anthropicChatModel, BankingTools bankingTools) {
+        return ChatClient.builder(anthropicChatModel)
+                .defaultTools(bankingTools)
                 .build();
     }
 
