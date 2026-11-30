@@ -1,0 +1,14 @@
+{
+  "doc-1": {
+    "id": "doc-1",
+    "content": "Sample local knowledge base document for testing RAG retrieval.",
+    "metadata": {
+      "source": "local-test"
+    },
+    "embedding": [
+      0.1,
+      0.2,
+      0.3
+    ]
+  }
+}

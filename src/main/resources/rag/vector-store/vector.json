@@ -1,0 +1,62 @@
+{
+  "d19352ba-43ac-4f02-88d7-02aa0bbefb7e" : {
+    "text" : "# Human Resources (HR) Policy & Benefits Handbook **Document Category:** HR   **Effective Date:** January 1, 2026  ## 1. Paid Time Off (PTO) and Leave * **Annual PTO Allowance:** Full-time employees accrue 20 days (160 hours) of Paid Time Off per calendar year, accrued evenly at 6.15 hours per bi-weekly pay period. * **Carryover Policy:** Employees may carry over up to 5 unused PTO days (40 hours) into the next calendar year. Any excess hours expire on December 31. * **Sick Leave:** Employees receive 10 paid sick days per year, granted upfront on January 1. Unused sick days do not carry over and are not paid out upon termination. * **Parental Leave:** Primary caregivers receive 16 weeks of 100% paid parental leave. Secondary caregivers receive 6 weeks of 100% paid parental leave. Leave must be taken within 12 months of birth or adoption.  ## 2. Working Hours and Remote Work * **Core Business Hours:** All employees are expected to be reachable during core collaboration hours from 10:00 AM to 3:00 PM in their local time zone. * **Hybrid Work Model:** Employees assigned to a hub office must work on-site at least 3 days per week (Tuesday, Wednesday, and Thursday). * **Remote Work Stipend:** Full-time remote employees receive a one-time $500 home office setup stipend upon hire and a $75 monthly internet reimbursement.  ## 3. Performance Reviews and Compensation * **Review Cycle:** Performance evaluations occur semi-annually in June and December. * **Merit Increases:** Annual salary adjustments are evaluated during the December review cycle and take effect on February 1 of the following year. * **Referral Bonus:** Employees receive a $2,500 bonus for referring a candidate hired for a full-time role, paid after the new hire completes 90 days of employment.",
+    "embedding" : [ 0.1, 0.2, 0.3 ],
+    "id" : "d19352ba-43ac-4f02-88d7-02aa0bbefb7e",
+    "metadata" : {
+      "version" : "2026.01",
+      "category" : "HR",
+      "source" : "HR.md",
+      "charset" : "UTF-8",
+      "access_level" : "public"
+    }
+  },
+  "4c40604f-bf8e-4908-a61a-c60f4afc6937" : {
+    "text" : "# Information Technology (IT) & Equipment Policy **Document Category:** IT   **Effective Date:** January 1, 2026  ## 1. Hardware Provisioning and Lifecycle * **Standard Issue Laptop:** Engineers and technical staff receive a MacBook Pro (16-inch, M3 Pro or newer, 32GB RAM). Non-technical staff receive a MacBook Air (13-inch, 16GB RAM) or a comparable Windows ThinkPad. * **Refresh Cycle:** Company laptops are eligible for replacement every 36 months. * **Peripherals:** Employees may request one external 27-inch 4K monitor, a wireless keyboard, and a wireless mouse through the IT Service Desk portal.  ## 2. Software Access and Licensing * **Approved Software:** Standard tools (Slack, Google Workspace, Zoom, Jira, GitHub) are provisioned automatically during onboarding via Okta Single Sign-On (SSO). * **Software Requests:** Paid software licenses or IDE plugins (e.g., IntelliJ IDEA Ultimate) require manager approval via an IT ticket. Unapproved freeware or browser extensions are prohibited on corporate devices. * **Admin Privileges:** Local administrator access is restricted by default. Developers requiring temporary elevated privileges must use the self-service elevation tool (valid for 4 hours per session).  ## 3. IT Support and Incident Response * **Helpdesk Hours:** Live IT support is available Monday through Friday, 7:00 AM to 7:00 PM EST via the `#it-helpdesk` Slack channel. * **Lost or Stolen Devices:** Must be reported immediately (within 2 hours of discovery) to the IT Security hotline at `555-019-2834` so the device can be remotely wiped.",
+    "embedding" : [ 0.1, 0.2, 0.3 ],
+    "id" : "4c40604f-bf8e-4908-a61a-c60f4afc6937",
+    "metadata" : {
+      "version" : "2026.01",
+      "category" : "IT",
+      "source" : "IT.md",
+      "charset" : "UTF-8",
+      "access_level" : "public"
+    }
+  },
+  "9835d7db-a99f-46fd-ac57-a86bb54b409b" : {
+    "text" : "# Information Security & Data Compliance Policy **Document Category:** Security   **Effective Date:** January 1, 2026  ## 1. Authentication and Access Control * **Password Policy:** Passwords must be at least 16 characters long and stored exclusively in the company-provided 1Password enterprise vault. * **Multi-Factor Authentication (MFA):** Hardware security keys (YubiKey) or biometric passkeys are mandatory for all corporate applications, VPN access, and production cloud environments. SMS-based 2FA is prohibited. * **VPN Usage:** Employees working from public Wi-Fi networks (airports, cafes, hotels) must connect to the corporate WireGuard VPN before accessing internal resources.  ## 2. Data Classification and Handling * **Confidential Data:** Customer Personally Identifiable Information (PII), source code, and financial records must never be uploaded to public AI tools, personal cloud drives, or unencrypted USB devices. * **Clean Desk Policy:** Sensitive printed documents must be locked in filing cabinets overnight and shredded using cross-cut shredders when no longer needed.  ## 3. Security Training and Phishing * **Mandatory Training:** All employees must complete annual SOC2 and Security Awareness training within 30 days of assignment. * **Phishing Reporting:** Suspicious emails must be reported immediately using the \"Report Phish\" button in Gmail. Employees who fail simulated phishing tests twice in a quarter are required to complete supplemental security coaching.",
+    "embedding" : [ 0.1, 0.2, 0.3 ],
+    "id" : "9835d7db-a99f-46fd-ac57-a86bb54b409b",
+    "metadata" : {
+      "version" : "2026.01",
+      "category" : "security",
+      "source" : "security.md",
+      "charset" : "UTF-8",
+      "access_level" : "public"
+    }
+  },
+  "374d090c-fde7-4c4f-9ed6-1bc18b87eb21" : {
+    "text" : "# Workplace & Office Operations Handbook **Document Category:** Office   **Effective Date:** January 1, 2026  ## 1. Office Access and Visitors * **Building Hours:** Corporate offices are open Monday through Friday from 7:00 AM to 8:00 PM. Badge access is required at all times. * **Guest Policy:** All visitors must be registered in the Envoy visitor system at least 24 hours in advance. Guests must sign an NDA at the front desk, wear a visible visitor badge, and be escorted by their host at all times.  ## 2. Conference Rooms and Desk Booking * **Hot-Desking:** Hybrid employees must reserve a workstation via the Robin desk-booking app before arriving at the office. * **Meeting Rooms:** Conference rooms are booked through Google Calendar. Reservations are automatically canceled if no one checks in on the room tablet within 15 minutes of the start time.  ## 3. Office Amenities and Conduct * **Meals and Snacks:** Catered lunch is provided in hub offices every Wednesday at 12:00 PM. Kitchens are stocked daily with coffee, tea, sparkling water, and healthy snacks. * **Quiet Zones:** Designated library areas on each floor are strict quiet zones; phone calls and virtual meetings must be taken in soundproof phone booths or reserved meeting rooms. * **Pet Policy:** Only certified service animals are permitted inside company offices.",
+    "embedding" : [ 0.1, 0.2, 0.3 ],
+    "id" : "374d090c-fde7-4c4f-9ed6-1bc18b87eb21",
+    "metadata" : {
+      "version" : "2026.01",
+      "category" : "office",
+      "source" : "office.md",
+      "charset" : "UTF-8",
+      "access_level" : "public"
+    }
+  },
+  "4e1eec37-4341-4f38-8806-a2ea25387509" : {
+    "text" : "# Corporate Travel & Expense Reimbursement Policy **Document Category:** Travel   **Effective Date:** January 1, 2026  ## 1. Travel Booking Guidelines * **Booking Platform:** All flights, hotels, and rental cars must be booked through Navan at least 14 days in advance for domestic travel and 21 days in advance for international travel. * **Flight Class:** Economy class is required for all flights under 6 hours. Premium Economy is permitted for international flights exceeding 6 hours. Business class requires VP-level approval. * **Hotel Limits:** Nightly hotel rates are capped at $250/night for standard cities and $375/night for high-cost tier-1 cities (New York, San Francisco, London, Tokyo).  ## 2. Meals and Ground Transportation * **Daily Meal Per Diem:** Employees may expense up to $75 per day for meals while traveling ($15 breakfast, $25 lunch, $35 dinner). Alcohol is non-reimbursable unless pre-approved for a client dinner. * **Ground Transit:** Rideshares (Uber/Lyft), taxis, and public transit are reimbursable for airport transfers and business meetings. Rental cars require manager pre-approval.  ## 3. Expense Submission and Approval * **Receipt Requirements:** Itemized receipts are mandatory for any expense exceeding $25. * **Submission Deadline:** Expense reports must be submitted in Expensify within 15 business days of trip completion. Reports submitted after 60 days will not be reimbursed.",
+    "embedding" : [ 0.1, 0.2, 0.3 ],
+    "id" : "4e1eec37-4341-4f38-8806-a2ea25387509",
+    "metadata" : {
+      "version" : "2026.01",
+      "category" : "Travel",
+      "source" : "Travel.md",
+      "charset" : "UTF-8",
+      "access_level" : "public"
+    }
+  }
+}

@@ -7,11 +7,20 @@ import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.anthropic.AnthropicChatModel;
 import org.springframework.ai.chat.client.advisor.SafeGuardAdvisor;
 import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
+import org.springframework.ai.document.MetadataMode;
+import org.springframework.ai.embedding.Embedding;
+import org.springframework.ai.embedding.EmbeddingRequest;
+import org.springframework.ai.embedding.EmbeddingResponse;
 import org.springframework.ai.huggingface.HuggingfaceChatModel;
 import org.springframework.ai.ollama.OllamaChatModel;
+import org.springframework.ai.openai.OpenAiEmbeddingModel;
+import org.springframework.ai.openai.OpenAiEmbeddingOptions;
+import org.springframework.ai.openai.api.OpenAiApi;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Configuration
@@ -48,6 +57,44 @@ public class AIChatProviderConfig {
         return ChatClient.builder(ollamaChatModel)
                 .defaultAdvisors(safeGuardAdvisor, simpleLoggerAdvisor)
                 .build();
+    }
+
+
+    @Bean("openAiEmbeddingModel")
+    public OpenAiEmbeddingModel openAiEmbeddingModel() {
+        OpenAiApi dummyApi = OpenAiApi.builder()
+                .apiKey("sk-dummy-local-key")
+                .build();
+
+        return new OpenAiEmbeddingModel(dummyApi) {
+            @Override
+            public EmbeddingResponse call(EmbeddingRequest request) {
+                List<Embedding> embeddings = new ArrayList<>();
+                for (int i = 0; i < request.getInstructions().size(); i++) {
+                    embeddings.add(new Embedding(new float[]{0.1f, 0.2f, 0.3f}, i));
+                }
+                return new EmbeddingResponse(embeddings);
+            }
+        };
+    }
+
+    @Bean("OllamaEmbeddingModel")
+    public OpenAiEmbeddingModel ollamaEmbeddingModel (
+            @Value("${spring.ai.openai.api-key:sk-dummy-local-key}") String apiKey,
+            @Value("${spring.ai.openai.base-url:http://localhost:11434}") String baseUrl) {
+
+        OpenAiApi openAiApi = OpenAiApi.builder()
+                .baseUrl(baseUrl) // Routes to Ollama locally (or real OpenAI if configured)
+                .apiKey(apiKey)
+                .build();
+
+        return new OpenAiEmbeddingModel(
+                openAiApi,
+                MetadataMode.EMBED,
+                OpenAiEmbeddingOptions.builder()
+                        .model("nomic-embed-text")
+                        .build()
+        );
     }
     //For logging request and response sent  in console logs
     @Bean()
