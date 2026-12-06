@@ -1,6 +1,5 @@
 package com.genai.java.spring.Rag.promptContext;
 
-import groovy.util.logging.Slf4j;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.ai.document.Document;
@@ -19,11 +18,10 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-@Slf4j
 @Configuration
 public class RagSimpleConfiguration {
     private static final String FILES_PATH = "classpath:rag/*.md";
-    private static final String VECTOR_STORE_PATH = "src/main/resources/rag/vector-store/vector.json";
+    private static final String VECTOR_STORE_PATH = "aichatagent/src/main/resources/rag/vector-store/vector.json";
     private static final Logger log = LoggerFactory.getLogger(RagSimpleConfiguration.class);
 
     @Bean
@@ -33,11 +31,11 @@ public class RagSimpleConfiguration {
                 .withMinChunkSizeChars(ragConfigData.getChunk().getMinChunkSize())
                 .withMinChunkLengthToEmbed(ragConfigData.getChunk().getMinChunkToEmbed())
                 .withMaxNumChunks(ragConfigData.getChunk().getMaxNumChunks())
-               // .withKeepSeperator(ragConfigData.getChunk().isKeepSeperator())
                 .build();
     }
+
     @Bean
-    public SimpleVectorStore simpleVectorStore(@Qualifier("openAiEmbeddingModel") EmbeddingModel embeddingModel,
+    public SimpleVectorStore simpleVectorStore(@Qualifier("OllamaEmbeddingModel") EmbeddingModel embeddingModel,
                                                TokenTextSplitter tokenTextSplitter,
                                                RagConfigData ragConfigData) throws IOException {
 
@@ -54,11 +52,8 @@ public class RagSimpleConfiguration {
 
         log.info("Building new vector store at: {}", VECTOR_STORE_PATH);
 
-        // 1. Read your documents
         var documents = loadDocuments();
-        // 2. Split documents using your injected TokenTextSplitter
         var chunks = tokenTextSplitter.apply(documents);
-        // 3. Add chunks to the vector store and save to disk
         simpleVectorStore.add(chunks);
         simpleVectorStore.save(vectorStoreFile);
         return simpleVectorStore;
